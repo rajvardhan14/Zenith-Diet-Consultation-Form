@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zenith Fitness | Diet Consultation Form</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="brand-header">
+      <div class="brand-mark">
+        <img src="zenith-logo.png" alt="Zenith Fitness logo" />
+      </div>
+      <div class="brand-copy">
+        <p class="eyebrow">Zenith Fitness</p>
+        <h1>Diet Consultation Form</h1>
+        <p>Complete client history for safe, practical, goal-focused diet planning.</p>
+      </div>
+    </header>
+
+    <section class="notice success" id="successMessage" aria-live="polite">
+      Consultation submitted successfully. Our team will review the details and prepare the next step.
+    </section>
+
+    <section class="notice error" id="errorMessage" aria-live="polite"></section>
+
+    <form id="consultationForm" class="consultation-form" novalidate>
+      <section class="form-card">
+        <div class="section-title">
+          <span class="section-icon">01</span>
+          <div>
+            <h2>Client Basic Details</h2>
+            <p>Identity, body metrics, and primary fitness goal.</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            <span>Full Name *</span>
+            <input type="text" name="fullName" autocomplete="name" required />
+          </label>
+
+          <label>
+            <span>Mobile Number *</span>
+            <input type="tel" name="mobileNumber" inputmode="tel" autocomplete="tel" placeholder="10 digit mobile number" required />
+          </label>
+
+          <label>
+            <span>Age *</span>
+            <input type="number" name="age" min="10" max="100" required />
+          </label>
+
+          <label>
+            <span>Gender *</span>
+            <select name="gender" required>
+              <option value="">Select gender</option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Other</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Height *</span>
+            <input type="text" name="height" placeholder="e.g. 170 cm or 5 ft 7 in" required />
+          </label>
+
+          <label>
+            <span>Current Weight *</span>
+            <input type="text" name="currentWeight" placeholder="e.g. 78 kg" required />
+          </label>
+
+          <label>
+            <span>Target Weight *</span>
+            <input type="text" name="targetWeight" placeholder="e.g. 70 kg" required />
+          </label>
+
+          <label>
+            <span>Goal *</span>
+            <select name="goal" required>
+              <option value="">Select goal</option>
+              <option>Weight Loss</option>
+              <option>Weight Gain</option>
+              <option>Muscle Gain</option>
+              <option>Fat Loss</option>
+              <option>Maintenance</option>
+              <option>Medical Diet Support</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Time Period to Achieve Goal *</span>
+            <input type="text" name="goalTimeline" placeholder="e.g. 12 weeks" required />
+          </label>
+
+          <label class="span-2">
+            <span>Occupation</span>
+            <input type="text" name="occupation" autocomplete="organization-title" />
+          </label>
+        </div>
+      </section>
+
+      <section class="form-card">
+        <div class="section-title">
+          <span class="section-icon">02</span>
+          <div>
+            <h2>Lifestyle Details</h2>
+            <p>Daily routine, training load, recovery, and hydration.</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            <span>Daily Activity Level *</span>
+            <select name="activityLevel" required>
+              <option value="">Select activity</option>
+              <option>Sedentary</option>
+              <option>Lightly Active</option>
+              <option>Moderately Active</option>
+              <option>Very Active</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Workout Currently Doing *</span>
+            <select name="currentWorkout" required>
+              <option value="">Select workout</option>
+              <option>No Workout</option>
+              <option>Walking</option>
+              <option>Gym</option>
+              <option>Cardio</option>
+              <option>Strength Training</option>
+              <option>Yoga</option>
+              <option>Sports</option>
+              <option>Other</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Workout Days per Week</span>
+            <input type="number" name="workoutDays" min="0" max="7" />
+          </label>
+
+          <label>
+            <span>Sleep Hours</span>
+            <input type="text" name="sleepHours" placeholder="e.g. 7 hours" />
+          </label>
+
+          <label>
+            <span>Wake-up Time</span>
+            <input type="time" name="wakeUpTime" />
+          </label>
+
+          <label>
+            <span>Bed Time</span>
+            <input type="time" name="bedTime" />
+          </label>
+
+          <label>
+            <span>Water Intake per Day</span>
+            <input type="text" name="waterIntake" placeholder="e.g. 3 litres" />
+          </label>
+
+          <label>
+            <span>Stress Level *</span>
+            <select name="stressLevel" required>
+              <option value="">Select stress level</option>
+              <option>Low</option>
+              <option>Medium</option>
+              <option>High</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="form-card">
+        <div class="section-title">
+          <span class="section-icon">03</span>
+          <div>
+            <h2>Eating Habits</h2>
+            <p>Meal timings, food preferences, and current intake patterns.</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            <span>Diet Type *</span>
+            <select name="dietType" required>
+              <option value="">Select diet type</option>
+              <option>Vegetarian</option>
+              <option>Non-Vegetarian</option>
+              <option>Eggetarian</option>
+              <option>Jain</option>
+              <option>Vegan</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Breakfast Time</span>
+            <input type="time" name="breakfastTime" />
+          </label>
+
+          <label class="span-2">
+            <span>Breakfast Details</span>
+            <textarea name="breakfastDetails" rows="3"></textarea>
+          </label>
+
+          <label>
+            <span>Lunch Time</span>
+            <input type="time" name="lunchTime" />
+          </label>
+
+          <label class="span-2">
+            <span>Lunch Details</span>
+            <textarea name="lunchDetails" rows="3"></textarea>
+          </label>
+
+          <label>
+            <span>Evening Snacks Time</span>
+            <input type="time" name="eveningSnacksTime" />
+          </label>
+
+          <label class="span-2">
+            <span>Evening Snacks Details</span>
+            <textarea name="eveningSnacksDetails" rows="3"></textarea>
+          </label>
+
+          <label>
+            <span>Dinner Time</span>
+            <input type="time" name="dinnerTime" />
+          </label>
+
+          <label class="span-2">
+            <span>Dinner Details</span>
+            <textarea name="dinnerDetails" rows="3"></textarea>
+          </label>
+
+          <label>
+            <span>Tea/Coffee Intake</span>
+            <input type="text" name="teaCoffeeIntake" placeholder="e.g. 2 cups/day" />
+          </label>
+
+          <label>
+            <span>Sugar Intake *</span>
+            <select name="sugarIntake" required>
+              <option value="">Select sugar intake</option>
+              <option>No Sugar</option>
+              <option>Low</option>
+              <option>Medium</option>
+              <option>High</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Outside Food Frequency *</span>
+            <select name="outsideFoodFrequency" required>
+              <option value="">Select frequency</option>
+              <option>Rarely</option>
+              <option>Weekly</option>
+              <option>2-3 times a week</option>
+              <option>Daily</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Food Allergies</span>
+            <input type="text" name="foodAllergies" />
+          </label>
+
+          <label>
+            <span>Foods Disliked</span>
+            <input type="text" name="foodsDisliked" />
+          </label>
+
+          <label class="span-2">
+            <span>Foods Preferred</span>
+            <input type="text" name="foodsPreferred" />
+          </label>
+        </div>
+      </section>
+
+      <section class="form-card">
+        <div class="section-title">
+          <span class="section-icon">04</span>
+          <div>
+            <h2>Medical History</h2>
+            <p>Health conditions and precautions for safer diet planning.</p>
+          </div>
+        </div>
+
+        <fieldset class="checkbox-group">
+          <legend>Medical Conditions *</legend>
+          <label><input type="checkbox" name="medicalHistory" value="Diabetes" /> Diabetes</label>
+          <label><input type="checkbox" name="medicalHistory" value="Blood Pressure" /> Blood Pressure</label>
+          <label><input type="checkbox" name="medicalHistory" value="Thyroid" /> Thyroid</label>
+          <label><input type="checkbox" name="medicalHistory" value="Cholesterol" /> Cholesterol</label>
+          <label><input type="checkbox" name="medicalHistory" value="Acidity/GERD" /> Acidity/GERD</label>
+          <label><input type="checkbox" name="medicalHistory" value="Constipation" /> Constipation</label>
+          <label><input type="checkbox" name="medicalHistory" value="Asthma" /> Asthma</label>
+          <label><input type="checkbox" name="medicalHistory" value="PCOD/PCOS" /> PCOD/PCOS</label>
+          <label><input type="checkbox" name="medicalHistory" value="Kidney Issue" /> Kidney Issue</label>
+          <label><input type="checkbox" name="medicalHistory" value="Liver Issue" /> Liver Issue</label>
+          <label><input type="checkbox" name="medicalHistory" value="Heart Issue" /> Heart Issue</label>
+          <label><input type="checkbox" name="medicalHistory" value="Joint Pain" /> Joint Pain</label>
+          <label><input type="checkbox" name="medicalHistory" value="None" /> None</label>
+        </fieldset>
+
+        <div class="form-grid top-space">
+          <label class="span-2">
+            <span>Current Medicines</span>
+            <textarea name="currentMedicines" rows="3"></textarea>
+          </label>
+
+          <label class="span-2">
+            <span>Past Surgery or Injury</span>
+            <textarea name="pastSurgeryInjury" rows="3"></textarea>
+          </label>
+
+          <label class="span-2">
+            <span>Doctor Restrictions</span>
+            <textarea name="doctorRestrictions" rows="3"></textarea>
+          </label>
+
+          <label class="span-2">
+            <span>Any Other Medical Note</span>
+            <textarea name="otherMedicalNote" rows="3"></textarea>
+          </label>
+        </div>
+      </section>
+
+      <section class="form-card">
+        <div class="section-title">
+          <span class="section-icon">05</span>
+          <div>
+            <h2> Diet Plan Requirement</h2>
+            <p>Planning preferences for Diet  Plan.</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            <span>Plan Type *</span>
+            <select name="planType" required>
+              <option value="">Select plan type</option>
+              <option>Fat Loss Plan</option>
+              <option>Weight Gain Plan</option>
+              <option>Muscle Gain Plan</option>
+              <option>Maintenance Plan</option>
+              <option>Medical Support Plan</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Preferred Cuisine *</span>
+            <select name="preferredCuisine" required>
+              <option value="">Select cuisine</option>
+              <option>Maharashtrian</option>
+              <option>North Indian</option>
+              <option>South Indian</option>
+              <option>Mixed Indian</option>
+              <option>Simple Home Food</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Budget *</span>
+            <select name="budget" required>
+              <option value="">Select budget</option>
+              <option>Low Budget</option>
+              <option>Medium Budget</option>
+              <option>Premium</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Meal Frequency *</span>
+            <select name="mealFrequency" required>
+              <option value="">Select meals</option>
+              <option>3 Meals</option>
+              <option>4 Meals</option>
+              <option>5 Meals</option>
+              <option>6 Meals</option>
+            </select>
+          </label>
+
+          <label class="span-2">
+            <span>Supplements Used</span>
+            <input type="text" name="supplementsUsed" placeholder="e.g. whey protein, creatine, none" />
+          </label>
+
+          <label class="span-2">
+            <span>Special Instructions</span>
+            <textarea name="specialInstructions" rows="4"></textarea>
+          </label>
+        </div>
+      </section>
+
+      <div class="submit-bar">
+        <p>Fields marked * are required.</p>
+        <button type="submit" id="submitButton">
+          <span class="button-text">Submit Consultation</span>
+          <span class="spinner" aria-hidden="true"></span>
+        </button>
+      </div>
+    </form>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
